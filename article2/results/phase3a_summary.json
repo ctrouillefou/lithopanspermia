@@ -1,0 +1,7 @@
+{
+  "campaign": "phase3a",
+  "version": "melanin_dna_1d v1.0 (model_spec v2)",
+  "date": "2026-12-11 20:06:19",
+  "convention": "thermal_conventions_v2.md (Robin grise, eps=0.8) + model_spec v2",
+  "note": "dry_a/dry_b = bornes de la branche sèche (paire Ea_d/A_d non consolidée)"
+}
