@@ -1,0 +1,69 @@
+{
+  "campaign": "phase3b",
+  "version": "melanin_dna_1d v1.0 (model_spec v2)",
+  "date": "2026-12-11 20:14:19",
+  "distributions": "eps~triangular(0.5,0.8,0.95); q~logU[100,500] kW/m2; weights scenario DECLARED (0.50/0.20/0.20/0.05/0.05)",
+  "note": "scenario analysis, not experimental probability propagation; chemistry factors F_ads/F_hyd are bounded hypotheses",
+  "scenarios": {
+    "A_wet": {
+      "P_zero": 0.0,
+      "n_censored": 0,
+      "n_front": 9983,
+      "q50_mm": 7.781474174732557,
+      "q5_mm": 6.460857997744243,
+      "q95_mm": 8.812556411122458,
+      "mean_mm": 7.718573896589976,
+      "frac_extrapolated": 1.0,
+      "label": "wet nominal (Ea=129.7 kJ/mol, pH 7.4)",
+      "weight": 0.5
+    },
+    "B_wet_alt": {
+      "P_zero": 0.0,
+      "n_censored": 0,
+      "n_front": 3980,
+      "q50_mm": 7.553707381853627,
+      "q5_mm": 6.217339466972531,
+      "q95_mm": 8.621140336712969,
+      "mean_mm": 7.487668677946491,
+      "frac_extrapolated": 1.0,
+      "label": "wet alt-buffer (Ea=121.3 kJ/mol, Marrone 2010)",
+      "weight": 0.2
+    },
+    "C_dry_mix": {
+      "P_zero": 0.0,
+      "n_censored": 0,
+      "n_front": 4017,
+      "q50_mm": 8.164986241358935,
+      "q5_mm": 6.935911063780036,
+      "q95_mm": 9.22262922523248,
+      "mean_mm": 8.126401042678486,
+      "frac_extrapolated": 0.0,
+      "label": "dry, allocation K1/K2 = 50/50 (bande Ea 79.5-129.7)",
+      "weight": 0.2
+    },
+    "D_adsorb": {
+      "P_zero": 0.0,
+      "n_censored": 0,
+      "n_front": 1027,
+      "q50_mm": 6.385091635872066,
+      "q5_mm": 4.931583032054964,
+      "q95_mm": 7.499110236554665,
+      "mean_mm": 6.31118591116192,
+      "frac_extrapolated": 1.0,
+      "label": "wet + adsorption F_ads=1e-2 (protective bound)",
+      "weight": 0.05
+    },
+    "E_hygro": {
+      "P_zero": 0.0,
+      "n_censored": 0,
+      "n_front": 993,
+      "q50_mm": 8.487179912120077,
+      "q5_mm": 7.232724365561328,
+      "q95_mm": 9.467538294177228,
+      "mean_mm": 8.403834849135206,
+      "frac_extrapolated": 1.0,
+      "label": "wet + hygroscopicity F_hyd=10 (deleterious bound)",
+      "weight": 0.05
+    }
+  }
+}

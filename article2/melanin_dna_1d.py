@@ -26,9 +26,34 @@ def _k1(kin, T):
     raise ValueError(kin)
 
 def solve(q_peak, mat, kin, eps=0.8, L=0.02, nx=400, t_end=T_END, dt=0.05,
-          n_picard=3, track_depths=None):
+          n_picard=3, track_depths=None, F_ads=1.0, F_hyd=1.0, E_AP=None,
+          k1_override=None, k2_override=None):
     """kin : 'wet' (K1 humide), 'dry_a' (K1 sec), 'dry_b' (K2 sec).
+    Facteurs chimiques (model_spec v2) : F_ads (adsorption), F_hyd (hygroscopie,
+    appliqué à la branche humide uniquement), E_AP (blocage amplicon, défaut 0,5).
+    k1_override/k2_override : fonctions k(T) de scénario (Monte-Carlo corrélé).
     Retourne dict : d50_100, d50_1k, Ts_max, T_max_back, bilan, profils."""
+    if E_AP is None:
+        E_AP = globals()['E_AP']
+    if k1_override is not None:
+        k1_fn = k1_override
+    elif kin == 'wet':
+        k1_fn = k_wet
+    elif kin == 'dry_a':
+        k1_fn = k_dry
+    elif kin == 'dry_mix':
+        k1_fn = k_dry
+    else:
+        k1_fn = None
+    if k2_override is not None:
+        k2_fn = k2_override
+    elif kin == 'dry_b':
+        k2_fn = k_ssb
+    elif kin == 'dry_mix':
+        k2_fn = k_ssb
+    else:
+        k2_fn = None
+    F_chim = F_ads * (F_hyd if kin == 'wet' else 1.0)
     K, RHO_CP = MATRICES[mat]['k'], MATRICES[mat]['rho_cp']
     dx = L / nx
     Kr = K * dt / (RHO_CP * dx * dx)
@@ -66,10 +91,10 @@ def solve(q_peak, mat, kin, eps=0.8, L=0.02, nx=400, t_end=T_END, dt=0.05,
         E_abs += q_abs * dt
         E_rad += eps * SIGMA * (Ts**4 - T0**4) * dt
         E_in  += q_cond * dt
-        if kin == 'dry_b':
-            lam2 += k_ssb(T) * dt
-        else:
-            lam1 += _k1(kin, T) * dt
+        if k1_fn is not None:
+            lam1 += k1_fn(T) * dt * F_chim
+        if k2_fn is not None:
+            lam2 += k2_fn(T) * dt * F_chim
         if track_depths is not None:
             T_tr.append(T[tidx].copy())
             t_tr.append(t)
