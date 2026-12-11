@@ -13,7 +13,7 @@ atmospheric re-entry? »
 
 ## Structure du dépôt
 - `article2/` : paramètres et scripts de l'Article 2
-  - `params_melanin_dna_v2.md` : paramètres consolidés (cadrage Phase 1)
+  - `params_melanin_dna.md` : paramètres consolidés (cadrage Phase 1)
   - scripts à venir : `melanin_dna_level1.py`, `melanin_dna_1d.py`, …
   - `results/` : sorties CSV/JSON reproductibles
 - Référence Article 1 (LECTURE SEULE, jamais modifiée) : dépôt local

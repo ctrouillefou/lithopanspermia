@@ -1,4 +1,4 @@
-# MELANIN-DNA (Article 2) — Paramètres consolidés — v2 (2026-12-11, valeurs mesurées intégrées)
+# MELANIN-DNA (Article 2) — Paramètres consolidés — v3 (2026-12-11 : Lindahl confirmée, TGA mesurés, ancres expérimentales)
 # Statuts : [V] vérifié / source primaire ; [S] scénario de cette étude ;
 # [Vérif.] drapeau ouvert (PDF à consulter) ; [B] borne (pas de mesure directe).
 # Règle : « Conservateur » toujours défini par rapport à une grandeur précise.
@@ -30,10 +30,12 @@ Note d'Ischia et al. 2021 (PLR 37:65–93) : l'analogie IOM ↔ mélanine porte 
 ## 3. Cinétique de dégradation de l'ADN (covalente ; la dénaturation Tm est EXCLUE — réversible)
 | Paramètre | Valeur / plage | Source | Statut |
 |---|---|---|---|
-| k_depur (dsDNA, pH 7,4, 70 °C) | ≈ 4×10⁻⁹ s⁻¹ par résidu purique | Lindahl & Nyberg 1972, Biochemistry 11, 3610–3618 (doi 10.1021/bi00769a018) | [Vérif. valeurs sur PDF] |
-| Ea dépuration | ≈ 130 kJ/mol (≈31 kcal/mol) | idem | [Vérif.] |
+| k_depur (dsDNA NATIF, pH 7,4, 70 °C, tampon physiologique Mg²⁺) | 4×10⁻⁹ s⁻¹ par résidu purique | Lindahl & Nyberg 1972, Biochemistry 11, 3610–3618 (doi 10.1021/bi00769a018) — valeur de l'abstract/discussion, confirmée sur PDF source | [V] |
+| Ea dépuration | 31 ± 2 kcal/mol ≈ 130 ± 8 kJ/mol | idem | [V] |
+| Sensibilité pH | pH 5,0 (70 °C) → k ≈ 3,8×10⁻⁷ s⁻¹ (~95× plus rapide) | idem | [V] — borne « acide » du Monte-Carlo |
+| ADN dénaturé (simple brin) | ~4× plus rapide que le duplex natif | idem | [V] — la dénaturation sèche réversible (Bonnet 2010) n'entre PAS dans ce facteur tant qu'aucune lésion covalente |
 | Ancre 37 °C | ≈10⁴ purines/jour/génome mammifère | Lindahl 1993, Nature 362, 709–715 | [V] |
-| État sec : SSB duplex | t½ = 24 ± 2 j à 65 °C ; Ea hydrolyse ≈ identique sec/humide | Hydrolysis of DNA and its molecular components in the dry state, Bioorg. Chem., PII S1872497309001367 | [Vérif. auteurs/année] |
+| État sec : SSB duplex | t½ = 24 ± 2 j à 65 °C ; Ea hydrolyse ≈ identique sec/humide | Marrone & Ballantyne 2010, Forensic Sci. Int. Genet. 4, 168–177 (doi 10.1016/j.fsigen.2009.08.007) | [V] |
 | État solide : cassures 70–140 °C ≈ Arrhenius ; dépurination ADN séché sous vide Arrhenius 97–180 °C | — | Bonnet et al. 2010, Nucleic Acids Res. 38, 1531–1546 (doi 10.1093/nar/gkp1060) | [V] ancre ; réf. [38] interne à identifier |
 | Facteur d'hydratation F_dry = k_sec/k_humide | balayage 10⁻²–10⁻⁶ (défaut) | à dériver des ancres sec/humide | [B] |
 | Facteur d'adsorption minérale f_ads | bornes 10⁻¹–10⁻³ | Cai et al. 2006, Environ. Sci. Technol. 40, 2971–2976 (DNase, pas thermique) | [B] |
@@ -44,8 +46,10 @@ Note d'Ischia et al. 2021 (PLR 37:65–93) : l'analogie IOM ↔ mélanine porte 
 ## 4. Thermochimie et rôles de la mélanine
 | Paramètre | Valeur / plage | Source | Statut |
 |---|---|---|---|
-| TGA : début de dégradation | ~250–300 °C | revues d'Ischia ; TGA eumélanine S. glaucescens (Sci. Rep.) | [Vérif.] |
-| Résidu carboné | ≈40–55 % à 800 °C | idem | [Vérif.] |
+| TGA eumélanine microbienne (EuM-NPs, S. glaucescens) | décomposition multi-étapes 32,5→800 °C ; haute stabilité thermique | El-Naggar et al. 2026, Sci. Rep. 16, 27380 (doi 10.1038/s41598-026-65150-y) | [V] |
+| Résidu à 800 °C | 31,76 % (EuM-NPs) ; >37 % (pigments mélanine-like enzymatiques, RT→1000 °C) | idem ; Krishnan et al. 2026, J. Biol. Eng. 20, 126 (doi 10.1186/s13036-026-00710-4) | [V] |
+| Stabilité en solution | absorbance stable 20–100 °C (2–6 h) | El-Naggar et al. 2026 | [V] |
+| Hygroscopicité de l'eumélanine | documentée → risque d'hydratation locale de l'ADN incorporé (effet potentiellement DÉLÉTÈRE sur la dépurination — à tester) | Di Mauro, Rho & Santato 2021, Nat. Commun. 12, 3167 (doi 10.1038/s41467-021-23227-4) | [V] qualitatif |
 | Rôle radicalaire (antioxydant) | documenté en thermo-oxydation | Shanmuganathan et al. 2012, Macromolecules 45 (doi 10.1021/ma202170n) | [V] qualitatif |
 | Rôles à départager (P6) | (i) screening optique ; (ii) thermophysique k/c_p/carbonisation ; (iii) piégeage de radicaux ; (iv) chimie de dégradation — y compris possiblement pro-oxydant | tests discriminants Phase 2 | [S] |
 
@@ -56,5 +60,6 @@ Note d'Ischia et al. 2021 (PLR 37:65–93) : l'analogie IOM ↔ mélanine porte 
 
 ## 6. Reste ouvert (drapeaux)
 - ✅ P1 CLOS (2026-12-11) : aucune publication primaire « eumélanine dans les chondrites » n'existe (Crossref complet + filtre Nature Communications + communiqués CfA + couverture russe : rien). Annonce de presse jugée non fiable, NON citée. Formulation verrouillée : IOM « melanin-like » (d'Ischia et al. 2021, Phys. Life Rev. 37, 65–93, doi 10.1016/j.plrev.2021.03.002).
-- 🟡 PDF restants à obtenir : Lindahl & Nyberg 1972 (Biochemistry 11:3610–3618) — confirmer k(70 °C) ≈ 4×10⁻⁹ s⁻¹ et Ea ≈ 130 kJ/mol ; un papier TGA de mélanine (début de dégradation ~250–300 °C, résidu carboné) ; optionnel : Greer & Zamenhof 1962 (J. Mol. Biol., pages exactes).
+- 🟡 PDF restant (optionnel) : Greer & Zamenhof 1962 (J. Mol. Biol., pages exactes).
+- Ancres expérimentales intégrées (session 5) : Thiel et al. 2014 (PLoS ONE 9:e112979 — ADN plasmidique 53 % récupéré / 35 % fonctionnel après vol TEXUS-49, 118–130 °C internes) ; Onofri et al. 2018 (Life 8:23 — ADN de champignons mélanisés détectable par PCR après 1,5 an ISS — contexte radiatif, NON transposé au thermique).
 - 🟢 Monte-Carlo : corréler ln A vs Ea (compensation cinétique) ; distributions de F_dry, f_ads, ε, q.
