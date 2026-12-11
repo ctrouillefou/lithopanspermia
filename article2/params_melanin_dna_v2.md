@@ -1,4 +1,4 @@
-# MELANIN-DNA (Article 2) — Paramètres consolidés — v1 (cadrage, 2026-12-11)
+# MELANIN-DNA (Article 2) — Paramètres consolidés — v2 (2026-12-11, valeurs mesurées intégrées)
 # Statuts : [V] vérifié / source primaire ; [S] scénario de cette étude ;
 # [Vérif.] drapeau ouvert (PDF à consulter) ; [B] borne (pas de mesure directe).
 # Règle : « Conservateur » toujours défini par rapport à une grandeur précise.
@@ -16,14 +16,16 @@
 ## 2. Matrice protectrice (mélanine / IOM-analogue / minéraux)
 | Paramètre | Valeur / plage | Source | Statut |
 |---|---|---|---|
-| k_melanine, c_p, α (mélanine électropolymérisée) | à extraire du PDF | de Albuquerque et al. 2005, Appl. Phys. Lett. 87, 061920 (doi 10.1063/1.2009833 ; arXiv:cond-mat/0504124) | [Vérif.] |
-| k_melanine (défaut) | 0,1–0,5 W/m/K (polymère organique amorphe) | valeur par défaut à confirmer | [B] |
-| ρc_p mélanine (défaut) | 1,5–2,5×10⁶ J/m³/K | valeur par défaut à confirmer | [B] |
-| k, c_p chondrites CM2 (Murchison, Murray, Cold Bokkeveld, NWA 7309, Jbilet Winselwan) | à extraire (~293 K) | Opeil, Britt, Macke, Consolmagno 2020, MAPS, doi 10.1111/maps.13556 | [Vérif.] |
+| Mélanine électropolymérisée (pellet) : ρ = 1,43 g/cm³ ; k = 0,106 W/m/K ; c_p = 250 J/kg/K ; α = 2,96×10⁻⁷ m²/s | mesurés (Table I) | de Albuquerque et al. 2005, Appl. Phys. Lett. 87, 061920 (doi 10.1063/1.2009833) | [V] — cohérence k=ραc vérifiée (0,1058 ≈ 0,106) |
+| ρc_p mélanine = 0,357 MJ/m³/K ; gap optique 1,70 eV | dérivé | idem | [V] |
+| Mélanine Sepia / IOM : thermophysique non mesurée → Monte-Carlo autour des valeurs ci-dessus (±2–3× sur k et c_p) | bornes | — | [S] |
+| CM2 (Murchison, Murray, Cold Bokkeveld, NWA 7309, Jbilet Winselwan) : κ(300 K) = 0,5 (Murchison) à <1,2 W/m/K (groupe) ; c_p(300 K) = 681–859 J/kg/K ; ρ = 2040–2320 kg/m³ ; porosité 15–26 % | mesurés (Fig. 3, Tables 1 et 3) | Opeil et al. 2020, MAPS, doi 10.1111/maps.13556 | [V] — c_p(300 K) calculés depuis les fits polynomiaux publiés (Table 3) |
 | k_eff du composite | bornes Wiener série/parallèle ; Maxwell si inclusions dispersées | — | [S] |
 | Composition (f_mel, f_min, porosité φ) | scénarios à définir (Phase 2, P6–P7) | — | [S] |
 | État hydrique | sec (nominal, intérieur du fragment) ; humide (borne) | hérité Article 1 | [S] |
 | Mode d'incorporation de l'ADN | couche superficielle / inclusions dispersées / film adsorbé sur minéral — à trancher Phase 2 | — | [S] |
+
+Note d'Ischia et al. 2021 (PLR 37:65–93) : l'analogie IOM ↔ mélanine porte sur les **allomélanines** (non azotées, dérivées DHN/naphtols, bactéries/champignons), PAS sur l'eumélanine (azotée, dérivée tyrosine). Proxies de matrice à inclure : eumélanine synthétique (standard, bien caractérisée) ET DHN-mélanine fongique (plus proche de l'IOM).
 
 ## 3. Cinétique de dégradation de l'ADN (covalente ; la dénaturation Tm est EXCLUE — réversible)
 | Paramètre | Valeur / plage | Source | Statut |
@@ -54,5 +56,5 @@
 
 ## 6. Reste ouvert (drapeaux)
 - ✅ P1 CLOS (2026-12-11) : aucune publication primaire « eumélanine dans les chondrites » n'existe (Crossref complet + filtre Nature Communications + communiqués CfA + couverture russe : rien). Annonce de presse jugée non fiable, NON citée. Formulation verrouillée : IOM « melanin-like » (d'Ischia et al. 2021, Phys. Life Rev. 37, 65–93, doi 10.1016/j.plrev.2021.03.002).
-- 🟡 PDF à extraire : Lindahl & Nyberg 1972 ; de Albuquerque et al. 2005 ; Opeil et al. 2020 ; TGA mélanine ; pages exactes de Greer & Zamenhof 1962 (J. Mol. Biol.).
+- 🟡 PDF restants à obtenir : Lindahl & Nyberg 1972 (Biochemistry 11:3610–3618) — confirmer k(70 °C) ≈ 4×10⁻⁹ s⁻¹ et Ea ≈ 130 kJ/mol ; un papier TGA de mélanine (début de dégradation ~250–300 °C, résidu carboné) ; optionnel : Greer & Zamenhof 1962 (J. Mol. Biol., pages exactes).
 - 🟢 Monte-Carlo : corréler ln A vs Ea (compensation cinétique) ; distributions de F_dry, f_ads, ε, q.
