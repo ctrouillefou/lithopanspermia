@@ -53,6 +53,6 @@
 - Protection : PF(T) = k_inert/k_matrice à même T(x,t) ; Δd50 = d50(matrice) − d50(témoin inerte) à (q, blindage) fixés. Gain thermique passif ≠ gain chimique local (jamais additionnés).
 
 ## 6. Reste ouvert (drapeaux)
-- 🔴 P1 : article Nature Communications « eumélanine dans chondrites » (presse) — référence primaire à retrouver ou écarter. Formulation actuelle : IOM « melanin-like » (d'Ischia et al. 2021, Phys. Life Rev. 37, 65–93, doi 10.1016/j.plrev.2021.03.002).
+- ✅ P1 CLOS (2026-12-11) : aucune publication primaire « eumélanine dans les chondrites » n'existe (Crossref complet + filtre Nature Communications + communiqués CfA + couverture russe : rien). Annonce de presse jugée non fiable, NON citée. Formulation verrouillée : IOM « melanin-like » (d'Ischia et al. 2021, Phys. Life Rev. 37, 65–93, doi 10.1016/j.plrev.2021.03.002).
 - 🟡 PDF à extraire : Lindahl & Nyberg 1972 ; de Albuquerque et al. 2005 ; Opeil et al. 2020 ; TGA mélanine ; pages exactes de Greer & Zamenhof 1962 (J. Mol. Biol.).
 - 🟢 Monte-Carlo : corréler ln A vs Ea (compensation cinétique) ; distributions de F_dry, f_ads, ε, q.

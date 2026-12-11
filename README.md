@@ -35,3 +35,6 @@ atmospheric re-entry? »
 ## Auteur
 C. M. Trouillefou (Lycée Français Blaise Pascal, Lubumbashi, RDC).
 Commits : agent DS3000 ; push : auteur.
+
+## Licence
+MIT — voir `LICENSE` (Copyright © 2026 Christophe Marcel Trouillefou).
