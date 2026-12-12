@@ -39,7 +39,7 @@ def heat_flux(t, q_peak):
 def solve_char(q_peak, mat, kin, eps=0.8, L=0.02, nx=400, dt=0.05,
                coupled=True, snap_times=None, k_char_f=K_CHAR_F,
                rhocp_char_f=RHOCP_CHAR_F, k_arr0=None, rcp_arr0=None,
-               pyro_mask=None):
+               pyro_mask=None, F_ads=1.0):
     """Solveur couplé : conduction + pyrolyse matrice + cinétique ADN.
     coupled=False → propriétés constantes (référence de comparaison T6).
     k_arr0/rcp_arr0 : profils initiaux de propriétés (matériaux en couches).
@@ -94,7 +94,7 @@ def solve_char(q_peak, mat, kin, eps=0.8, L=0.02, nx=400, dt=0.05,
         E_abs += q_abs * dt
         E_rad += eps * SIGMA * (Ts**4 - T0**4) * dt
         E_in += q_cond * dt
-        lam += k_wet(T) * dt
+        lam += k_wet(T) * dt * F_ads
         if coupled:
             Spyr *= np.exp(-np.where(pyro_mask, k_pyr(T) * dt, 0.0))
             M = CHI_CHAR + (1.0 - CHI_CHAR) * Spyr

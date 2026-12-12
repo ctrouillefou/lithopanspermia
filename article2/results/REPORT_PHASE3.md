@@ -130,3 +130,40 @@ x_M = 5 mm + dos acier 10 mm ; plan ADN à l'arrière de la poche ; branche humi
   3-D de la chaleur autour d'une poche encastrée — réduirait la protection) ;
   ablation non modélisée (conservative sur T) ; cas acier-pur létaux à q=500 = régime
   extrapolé ; cas protégés (T_plane ≤ 345 K) = régime documenté.
+
+## 8. Extension 2 — modes d'incorporation G1/G2/G3
+Script : melanin_dna_ext2.py (solve_char + F_ads). Poche x_M = 5 mm (M1/M3_ser/M5b),
+d_S ∈ {0, 5} mm, q ∈ {300, 500}, humide. G1 = plan arrière ; G2 = dispersion uniforme
+(moyenne volumique, micro-environnement par grain NON résolu) ; G3 = adsorbé
+(F_ads = 10⁻², littérature DNase — hypothèse affichée) aux positions f = 0,5/0,8.
+- Résultat (q=500, d_S=0) : S_1kb = 1,00 (G1, M1) vs 0,11 (G2 dispersé, M1) vs
+  0,00 (G3 mi-poche, F_ads=10⁻²) vs 7,8×10⁻³–0,68 (G3 f=0,8 : M1 ≪ M3_ser 0,68) ;
+  CM2 : G1 = 0,92, G2 = 0,05. → le MODE D'INCORPORATION change S_1kb d'un facteur
+  ≥ 10³ à matrice et scénario thermique identiques ; G1 (tout l'ADN au fond) est le
+  meilleur cas, G2 (réaliste pour ADN « incorporé ») donne les moyennes 0,05–0,13
+  (d_S=0) et 0,32–0,40 (d_S=5) ; l'adsorption ne sauve pas les positions mi-poche au
+  flux maximal mais aide nettement près du fond pour les composites minéraux (0,68).
+
+## 9. Complément de vérification — cross-check FiPy
+melanin_dna_1d_fipy.py (protocole Article 1, FiPy 4.0.3 local) : accord NumPy/FiPy
+sur d50_1kb = 0,245 % (8,260 vs 8,280 mm, M1 q=300, nx=400/dt=0,05). Écart > critère
+Article 1 (≤0,1 %) attribué au traitement demi-cellule de la CL Robin (O(dx)) amplifié
+par la dépendance quasi-exponentielle des dégâts ADN aux températures de surface
+élevées (~1450 K) des matrices à faible ρc_p (le cas métallique d'Article 1 restait
+≤430 K). Le front NumPy est convergé en maillage (8,26 mm stable sur 100–800) ;
+l'écart résiduel (0,02 mm, < 2 % de maille) est documenté — cross-verification
+acceptée avec cette note, pas de démonstration d'erreur d'implémentation.
+
+## 10. Synthèse pour revue GPT3000 (questions ouvertes)
+- Q1 : traitement de la branche sèche (bande dry_a/dry_b + allocation) : présentation
+  principale ou sensibilité (symétrique du dry heat d'Article 1) ?
+- Q2 : la dépendance géométrique du classement des matrices (mélanine pire en dalle
+  semi-infinie, meilleure en poche) est-elle convaincante en double résultat principal ?
+- Q3 : e_AP faiblement influent (±0,2–0,5 mm) → fixer e_AP = 0,5 sans justification
+  supplémentaire ?
+- Q4 : F_ads issu de la littérature DNase appliqué au thermique — scénario acceptable
+  ou à retirer/reformuler ?
+- Q5 : poids MC 0,50/0,20/0,20/0,05/0,05 — choix de scénario acceptable ?
+- Q6 : conclusion T6 (char non protecteur) assez robuste pour le texte principal
+  malgré les défauts [B] des propriétés du char ?
+- Q7 : répartition texte principal / SI (quelles figures, quels résultats).
