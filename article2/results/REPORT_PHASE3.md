@@ -110,3 +110,23 @@ les 5 scénarios cinétiques ; surface 3-D (8×6×3), interpolation trilinéaire
   profondeur létale de ≈1,5–1,8 mm sur tout le domaine MC, malgré le k_eff échantillonné
   jusqu'à la borne parallèle (> k_mel) : le doublement de ρc_p domine. L'ordre des
   scénarios (D adsorption < A/B < C < E hygroscopie) est conservé.
+
+## 7. Extension 4 — composite lithopanspermique (acier + poche matricielle)
+Script : melanin_dna_ext4.py (solve_char généralisé aux matériaux en couches +
+masque de pyrolyse). Géométrie : acier SS d_S ∈ [0, 20] mm + poche matricielle
+x_M = 5 mm + dos acier 10 mm ; plan ADN à l'arrière de la poche ; branche humide.
+- Résultat principal (q=500 kW/m², d_S=0) : S_1kb au plan ADN = **1,00** (poche M1
+  mélanine) et 0,92 (CM2) vs **2,2×10⁻⁴** pour l'acier pur à la même profondeur : la
+  poche organique mince (faible k devant, dos acier = puits thermique) est une niche
+  très efficace. Le gain marginal de la poche vs acier pur se concentre à d_S ≤ 5 mm
+  et q=500 (au-delà de d_S ≈ 10 mm, l'acier seul suffit, S≈1).
+- INVERSION du classement des matrices par rapport au semi-infini : dans la poche,
+  la matrice à FAIBLE k (mélanine > M3_ser > CM2) protège le mieux, alors qu'en
+  dalle semi-infinie c'était le ρc_p élevé des minéraux qui gagnait → dépendance
+  géométrique du mécanisme (à rapporter explicitement).
+- Interaction T6 : pyrolyse de la poche → T_plane +20 K (323→345 K à d_S=0) mais
+  S_1kb reste 1,0000 — effet délétère réel mais non létal dans cette configuration.
+- Limites AFFICHÉES : géométrie 1-D en couche pleine largeur (pas de contournement
+  3-D de la chaleur autour d'une poche encastrée — réduirait la protection) ;
+  ablation non modélisée (conservative sur T) ; cas acier-pur létaux à q=500 = régime
+  extrapolé ; cas protégés (T_plane ≤ 345 K) = régime documenté.

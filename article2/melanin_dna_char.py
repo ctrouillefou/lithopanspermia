@@ -38,13 +38,24 @@ def heat_flux(t, q_peak):
 
 def solve_char(q_peak, mat, kin, eps=0.8, L=0.02, nx=400, dt=0.05,
                coupled=True, snap_times=None, k_char_f=K_CHAR_F,
-               rhocp_char_f=RHOCP_CHAR_F):
+               rhocp_char_f=RHOCP_CHAR_F, k_arr0=None, rcp_arr0=None,
+               pyro_mask=None):
     """Solveur couplé : conduction + pyrolyse matrice + cinétique ADN.
-    coupled=False → propriétés constantes (référence de comparaison T6)."""
+    coupled=False → propriétés constantes (référence de comparaison T6).
+    k_arr0/rcp_arr0 : profils initiaux de propriétés (matériaux en couches).
+    pyro_mask : cellules où la pyrolyse agit (par défaut toutes)."""
     K0, RC0 = MATRICES[mat]['k'], MATRICES[mat]['rho_cp']
     dx = L / nx
     k = np.full(nx, K0)
     rcp = np.full(nx, RC0)
+    if k_arr0 is not None:
+        k = k_arr0.copy()
+    if rcp_arr0 is not None:
+        rcp = rcp_arr0.copy()
+    k0 = k.copy()
+    rcp0 = rcp.copy()
+    if pyro_mask is None:
+        pyro_mask = np.ones(nx, dtype=bool)
     Spyr = np.ones(nx)               # fraction de matrice dégradable restante
     T = np.full(nx, T0)
     Ts = T0
@@ -85,10 +96,10 @@ def solve_char(q_peak, mat, kin, eps=0.8, L=0.02, nx=400, dt=0.05,
         E_in += q_cond * dt
         lam += k_wet(T) * dt
         if coupled:
-            Spyr *= np.exp(-k_pyr(T) * dt)
+            Spyr *= np.exp(-np.where(pyro_mask, k_pyr(T) * dt, 0.0))
             M = CHI_CHAR + (1.0 - CHI_CHAR) * Spyr
-            k = K0 * (1.0 + k_char_f * (1.0 - M))
-            rcp = RC0 * (rhocp_char_f + (1.0 - rhocp_char_f) * M)
+            k = k0 * (1.0 + k_char_f * (1.0 - M))
+            rcp = rcp0 * (rhocp_char_f + (1.0 - rhocp_char_f) * M)
         if snap_times is not None:
             for st in snap_times:
                 if abs(t - st) < 0.6 * dt:
