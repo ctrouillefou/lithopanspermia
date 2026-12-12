@@ -60,7 +60,7 @@ ax = axes[2]
 ax.plot(x, r1['S100'], '-', label='100 bp', color=COL['wet'])
 ax.plot(x, r1['S1k'], '--', label='1 kb', color=COL['dry_b'])
 ax.axhline(0.5, color='k', lw=0.7, ls=':')
-for key, c, ty in (('d50_100', COL['wet'], 1.06), ('d50_1k', COL['dry_b'], 0.80)):
+for key, c, ty in (('d50_100', COL['wet'], 1.06), ('d50_1k', COL['dry_b'], 0.995)):
     v = d50(r1, key)
     if v is not None:
         ax.axvline(v, color=c, lw=0.8, ls='-.')
@@ -285,7 +285,7 @@ ax.set_title('One-at-a-time sensitivity at reference point '
              '(ε 10–90 % : 0.62–0.87 ; $q$ 10–90 % : 118–426 kW m$^{-2}$)', fontsize=8.5)
 ax.legend(fontsize=7, loc='lower right'); ax.grid(alpha=0.3, axis='x')
 plt.tight_layout()
-plt.savefig(FIG / 'fig5_sensitivity.png', dpi=300, bbox_inches='tight')
+plt.savefig(FIG / 'fig6_sensitivity.png', dpi=300, bbox_inches='tight')
 plt.close()
-print('  -> fig5_sensitivity.png')
+print('  -> fig6_sensitivity.png')
 print("\nFigures :", ", ".join(sorted(p.name for p in FIG.glob('*.png'))))

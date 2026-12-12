@@ -1,0 +1,96 @@
+{
+  "campaign": "extension1",
+  "version": "melanin_dna_1d v1.0 (model_spec v2)",
+  "date": "2026-12-13 01:24:00",
+  "note": "k_eff ~ U[Wiener series, parallel] (non-informative microstructure, declared); rho_cp additive; one thermal pass computes all 5 kinetic scenarios; scenario analysis, not experimental probabilities",
+  "results": {
+    "M3": {
+      "name": "melanin+montmorillonite 50/50",
+      "P_zero_global": 0.0,
+      "q50_mm": 5.970308735520179,
+      "q5_mm": 4.008847921383639,
+      "q95_mm": 8.012240499725655,
+      "per_scenario": {
+        "A_wet": {
+          "P_zero": 0.0,
+          "n_cens": 0,
+          "q50_mm": 5.964118912438458,
+          "q5_mm": 4.108809804193691,
+          "q95_mm": 7.941003996796197
+        },
+        "B_wet_alt": {
+          "P_zero": 0.0,
+          "n_cens": 0,
+          "q50_mm": 5.755489202025092,
+          "q5_mm": 3.8927706868280874,
+          "q95_mm": 7.680364406870219
+        },
+        "C_dry_mix": {
+          "P_zero": 0.0,
+          "n_cens": 0,
+          "q50_mm": 6.35407824214686,
+          "q5_mm": 4.514252449705823,
+          "q95_mm": 8.292640721281126
+        },
+        "D_adsorb": {
+          "P_zero": 0.0,
+          "n_cens": 0,
+          "q50_mm": 4.630695662371146,
+          "q5_mm": 2.7463826549592003,
+          "q95_mm": 6.603642609970856
+        },
+        "E_hygro": {
+          "P_zero": 0.0,
+          "n_cens": 0,
+          "q50_mm": 6.6334982543831735,
+          "q5_mm": 4.809843273283334,
+          "q95_mm": 8.62863522392303
+        }
+      }
+    },
+    "M3b": {
+      "name": "melanin+CM2 50/50 (exploratoire)",
+      "P_zero_global": 0.0,
+      "q50_mm": 6.274917126124569,
+      "q5_mm": 4.1747134393424945,
+      "q95_mm": 8.574005967171601,
+      "per_scenario": {
+        "A_wet": {
+          "P_zero": 0.0,
+          "n_cens": 0,
+          "q50_mm": 6.261442262997203,
+          "q5_mm": 4.268172097954879,
+          "q95_mm": 8.470731160480945
+        },
+        "B_wet_alt": {
+          "P_zero": 0.0,
+          "n_cens": 0,
+          "q50_mm": 6.03895538024539,
+          "q5_mm": 4.050055472045376,
+          "q95_mm": 8.284051753630603
+        },
+        "C_dry_mix": {
+          "P_zero": 0.0,
+          "n_cens": 0,
+          "q50_mm": 6.690329291414703,
+          "q5_mm": 4.787039677136382,
+          "q95_mm": 8.950122973643976
+        },
+        "D_adsorb": {
+          "P_zero": 0.0,
+          "n_cens": 0,
+          "q50_mm": 4.82123568104738,
+          "q5_mm": 2.8676648599019883,
+          "q95_mm": 7.0822585272050675
+        },
+        "E_hygro": {
+          "P_zero": 0.0,
+          "n_cens": 0,
+          "q50_mm": 6.969620783346368,
+          "q5_mm": 5.0256025209894295,
+          "q95_mm": 9.141261098992523
+        }
+      }
+    }
+  }
+}

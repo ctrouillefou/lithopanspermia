@@ -98,3 +98,15 @@ coupled=False = 8,26/8,96 mm identique à 3A).
   par le char ne protège PAS : le char plus conducteur fait pénétrer la chaleur.
   L'ablation (non modélisée, sens conservatif) pourrait inverser ce signe — question ouverte.
 - Bilan : clôture ~16 % (couplé) — écart ≈ enthalpie des volatils estimée (0,21–0,28 MJ/m²).
+
+## 6. Extension 1 — composites M3/M3b au Monte-Carlo (bornes de Wiener)
+Script : melanin_dna_ext1.py. k_eff ~ U[série, parallèle] (microstructure non
+informative, choix DÉCLARÉ) ; ρc_p additif ; UN passage thermique par point calcule
+les 5 scénarios cinétiques ; surface 3-D (8×6×3), interpolation trilinéaire
+(|err| ≤ 0,18 mm), N=20000 par composite.
+- M3 (mélanine+montmorillonite 50/50) : q50 global = 5,97 [4,01, 8,01] mm ;
+  M3b (mélanine+CM2 50/50) : 6,27 [4,17, 8,57] mm ; P(d50=0) = 0 dans les deux cas.
+- vs M1 (mélanine seule, 3B) : q50 ≈ 7,78 mm → les composites à 50/50 réduisent la
+  profondeur létale de ≈1,5–1,8 mm sur tout le domaine MC, malgré le k_eff échantillonné
+  jusqu'à la borne parallèle (> k_mel) : le doublement de ρc_p domine. L'ordre des
+  scénarios (D adsorption < A/B < C < E hygroscopie) est conservé.
