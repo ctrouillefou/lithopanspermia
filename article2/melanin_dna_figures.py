@@ -60,11 +60,11 @@ ax = axes[2]
 ax.plot(x, r1['S100'], '-', label='100 bp', color=COL['wet'])
 ax.plot(x, r1['S1k'], '--', label='1 kb', color=COL['dry_b'])
 ax.axhline(0.5, color='k', lw=0.7, ls=':')
-for key, c in (('d50_100', COL['wet']), ('d50_1k', COL['dry_b'])):
+for key, c, ty in (('d50_100', COL['wet'], 1.06), ('d50_1k', COL['dry_b'], 0.80)):
     v = d50(r1, key)
     if v is not None:
         ax.axvline(v, color=c, lw=0.8, ls='-.')
-        ax.text(v, 1.02, f'{v:.1f}', color=c, fontsize=7, ha='center')
+        ax.text(v, ty, f'{v:.1f}', color=c, fontsize=7, ha='center')
 ax.set_xlabel('Depth $x$ (mm)'); ax.set_ylabel('$S_{amp}$')
 ax.set_title('(c) Survival — melanin, wet', fontsize=9)
 ax.set_ylim(-0.05, 1.1); ax.legend(fontsize=7); ax.grid(alpha=0.3)
@@ -239,25 +239,25 @@ for k, s in enumerate(SCEN):
     for i, ii in enumerate(idx):
         d_all[s['key']][i] = interp(eps[ii], q[ii], D, st)
 
-fig, axes = plt.subplots(2, 2, figsize=(8.6, 6.0))
+fig, axes = plt.subplots(2, 3, figsize=(12.6, 6.4))
 SCEN_LAB = {'A_wet': 'A wet (nominal)', 'B_wet_alt': 'B wet (alt. buffer)',
             'C_dry_mix': 'C dry (K1/K2 mix)', 'D_adsorb': 'D wet + adsorption',
             'E_hygro': 'E wet + hygroscopicity'}
-for ax, key in zip(axes.ravel(), [s['key'] for s in SCEN]):
+for ax, key in zip(axes.ravel()[:5], [s['key'] for s in SCEN]):
     dd = d_all[key][~np.isnan(d_all[key])]
     ax.hist(dd, bins=40, color='#0072B2', alpha=0.85)
     ax.axvline(np.median(dd), color='#D55E00', lw=1.2)
-    ax.set_title(f"{SCEN_LAB[key]} — median {np.median(dd):.2f} mm", fontsize=8.5)
-    ax.set_xlabel('$d_{50}$(1 kb) (mm)')
-    ax.set_ylabel('draws')
+    ax.set_title(f"{SCEN_LAB[key]} — median {np.median(dd):.2f} mm", fontsize=9)
+    ax.set_xlabel('$d_{50}$(1 kb) (mm)', fontsize=8)
+    ax.set_ylabel('draws', fontsize=8)
+    ax.tick_params(labelsize=7)
 axes.ravel()[-1].axis('off')
-axes.ravel()[-1].text(0.05, 0.7,
-    'All draws: fronts only\n(P($d_{50}$=0) = 0)\n\n'
-    'ε ~ triangular(0.5, 0.8, 0.95)\n'
-    '$q$ ~ logU[100, 500] kW m$^{-2}$\n\n'
-    'Weights: 0.50/0.20/0.20/\n0.05/0.05 (declared\nscenario choices)',
-    fontsize=7.5, va='top')
-plt.tight_layout()
+fig.text(0.5, 0.035,
+    'Distributions of $d_{50}$(1 kb) over N = 20 000 draws per scenario — all draws yield a front (P($d_{50}$=0) = 0).\n'
+    'ε ~ triangular(0.5, 0.8, 0.95) ; q ~ log-uniform [100, 500] kW m$^{-2}$ ; Level-2 response surfaces (interpolation error ≤ 0.08 mm).\n'
+    'Scenario weights 0.50 / 0.20 / 0.20 / 0.05 / 0.05 — declared scenario choices, not experimental probability propagation.',
+    ha='center', va='bottom', fontsize=8)
+plt.tight_layout(rect=(0, 0.12, 1, 1))
 plt.savefig(FIG / 'fig5_montecarlo.png', dpi=300, bbox_inches='tight')
 plt.close()
 print('  -> fig5_montecarlo.png')

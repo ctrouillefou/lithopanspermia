@@ -84,3 +84,17 @@ propagation de probabilités expérimentales.
 - Extension : composites (M3/M3b bornes Wiener au MC), géométrie G2/G3, couplage pyrolyse
   matrice (M_matrix → k/ρc_p), scénario composite acier + poche matricielle.
 - Revue GPT3000 du rapport consolidé avant rédaction.
+
+## 5. Extension 3 — couplage pyrolyse de la matrice (carbonisation, T6)
+Script : melanin_dna_char.py (solveur couplé : k(x,t), ρc_p(x,t), conductances
+harmoniques ; calage Kissinger du pic TGA à 592,9 K vérifié ; régression
+coupled=False = 8,26/8,96 mm identique à 3A).
+- Résultat T6 : la carbonisation AUGMENTE la profondeur létale — d50_1kb passe de
+  8,26 → 10,87 mm (q=300) et 8,96 → 12,08 mm (q=500) avec le char par défaut
+  (k_char = 2,36×k_vierge, χ_char = 0,32). Couche carbonisée jusqu'à ~8 mm.
+- Balayage des propriétés du char (k_char 1,34×–3,04× ; ρc_p,char 0,5–1,0×) :
+  d50 = 9,0–11,9 mm, TOUJOURS pire que le non-couplé (8,26 mm) ; ρc_p,char ≈ sans effet.
+  → Dans le modèle à géométrie constante SANS ablation, la « protection structurale »
+  par le char ne protège PAS : le char plus conducteur fait pénétrer la chaleur.
+  L'ablation (non modélisée, sens conservatif) pourrait inverser ce signe — question ouverte.
+- Bilan : clôture ~16 % (couplé) — écart ≈ enthalpie des volatils estimée (0,21–0,28 MJ/m²).
