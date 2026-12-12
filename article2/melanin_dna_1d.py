@@ -26,8 +26,8 @@ def _k1(kin, T):
     raise ValueError(kin)
 
 def solve(q_peak, mat, kin, eps=0.8, L=0.02, nx=400, t_end=T_END, dt=0.05,
-          n_picard=3, track_depths=None, F_ads=1.0, F_hyd=1.0, E_AP=None,
-          k1_override=None, k2_override=None):
+          n_picard=3, track_depths=None, snap_times=None, F_ads=1.0, F_hyd=1.0,
+          E_AP=None, k1_override=None, k2_override=None):
     """kin : 'wet' (K1 humide), 'dry_a' (K1 sec), 'dry_b' (K2 sec).
     Facteurs chimiques (model_spec v2) : F_ads (adsorption), F_hyd (hygroscopie,
     appliqué à la branche humide uniquement), E_AP (blocage amplicon, défaut 0,5).
@@ -63,6 +63,7 @@ def solve(q_peak, mat, kin, eps=0.8, L=0.02, nx=400, t_end=T_END, dt=0.05,
     Ts = T0
     Tmax = T.copy()
     xg = (np.arange(nx) + 0.5) * dx
+    snaps = {}
     if track_depths is not None:
         tidx = np.array([int(np.argmin(np.abs(xg - d))) for d in track_depths])
         t_tr, T_tr = [], []
@@ -98,6 +99,10 @@ def solve(q_peak, mat, kin, eps=0.8, L=0.02, nx=400, t_end=T_END, dt=0.05,
         if track_depths is not None:
             T_tr.append(T[tidx].copy())
             t_tr.append(t)
+        if snap_times is not None:
+            for st in snap_times:
+                if abs(t - st) < 0.6 * dt:
+                    snaps[float(st)] = T.copy()
         Tmax = np.maximum(Tmax, T)
         t += dt
     E_stored = RHO_CP * dx * np.sum(T - T0)
@@ -121,7 +126,7 @@ def solve(q_peak, mat, kin, eps=0.8, L=0.02, nx=400, t_end=T_END, dt=0.05,
             'E_abs': E_abs, 'E_rad': E_rad, 'E_in': E_in, 'E_stored': E_stored,
             'closure': closure, 'resid_J': float(E_in - E_stored),
             'x': x, 'S100': S100, 'S1k': S1k, 'Tmax': Tmax,
-            'lam_dam': lam_dam,
+            'lam_dam': lam_dam, 'snaps': snaps,
             'T_track': (np.array(t_tr), np.array(T_tr)) if track_depths is not None else None,
             'params': {'version': VERSION, 'date': time.strftime('%Y-%m-%d %H:%M:%S'),
                        'q_peak': q_peak, 'mat': mat, 'kin': kin, 'eps': eps,
