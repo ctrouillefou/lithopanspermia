@@ -1,5 +1,6 @@
-# MELANIN-DNA (Article 2) — Spécification du modèle — v2 (Phase 2, 2026-12-11, consolidation GPT3000)
-# Statut : décisions D1–D6 validées (revue croisée DS3000 + GPT3000) ; cinétiques ADN consolidées §3.
+# MELANIN-DNA (Article 2) — Spécification du modèle — v3 (2026-12-13, arbitrage GPT3000 fin de Phase 3)
+# Statut : décisions D1–D6 validées ; hiérarchie cinétique dry_b = référence ;
+# F_ads/F_hyd = exploratoires hors nominal ; vocabulaire Monte-Carlo verrouillé.
 # Socle LECTURE SEULE : /home/cmtro/reentry-bio/thermal_conventions_v2.md (v2.3) et scripts verrouillés.
 # Règles permanentes : cinétiques ADN ≠ pyrolyse Article 1 ; M_matrix ≠ S_DNA ;
 # « conservateur » défini par rapport à une grandeur précise ; extrapolation Arrhenius signalée.
@@ -63,7 +64,11 @@ Compositions (fractions volumiques) et propriétés :
   entre vierge et char (char : k ×2–5, ρc_p ×0,7 — valeurs par défaut à confirmer [B]).
   Implémentation initiale à propriétés constantes (direction conservative documentée).
 
-## 3. Bloc 3 — Dégradation covalente de l'ADN (Tm exclu) — v2 (consolidation GPT3000)
+## 3. Bloc 3 — Dégradation covalente de l'ADN (Tm exclu) — v3 (arbitrage fin de Phase 3)
+Hiérarchie de présentation (GPT3000, 2026-12-13) : **dry_b = branche de RÉFÉRENCE**
+(fronts 147–165 °C, régime documenté Vilenchik 97–180 °C ; PAS une loi universelle
+de l'ADN sec) ; wet = sensibilité (extrapolée au-delà de ~100 °C aqueux) ; dry_a =
+sensibilité secondaire (extrapolation intégrale, Ea différente).
 Deux familles de lésions DISTINCTES, jamais calibrées l'une sur l'autre :
 - K1 DÉPURINATION (perte de base purique) :
   * branche HUMIDE (pH 7,4, tampon physiologique Mg²⁺) : k_w(T) = A_w exp(−Ea_w/RT) ;
@@ -180,8 +185,7 @@ modification ; réimplémentation sur le même protocole avec les propriétés d
 - D6 VALIDÉE AVEC MODIFICATION : seuils CONVENTIONNELS de détectabilité moléculaire
   (10⁻⁶/10⁻⁴) ; la LOD expérimentale dépend du nombre de copies → fixée par le protocole.
 
-## 11. Consolidations issues de la revue GPT3000 (2026-12-11)
-- Priorité 1 — cinétiques ADN : K1 (dépuration) et K2 (SSB) = deux familles distinctes,
+## 11. Consolidations issues de la revue GPT3000 (2026-12-11)- Priorité 1 — cinétiques ADN : K1 (dépuration) et K2 (SSB) = deux familles distinctes,
   jamais calibrées l'une sur l'autre ; comptage f_purine explicite ; paire (Ea_d, A_d)
   NON consolidée → bande d'incertitude. FAIT (§3 v2).
 - Priorité 2 — pas de double comptage organique dans les composites CM2. FAIT (§1 : M4/M5b).
@@ -190,3 +194,35 @@ modification ; réimplémentation sur le même protocole avec les propriétés d
   identique), Niveau 1 = socle quantitatif, Niveau 3 = ouverture astrobiologique prudente.
   Question pivot : « Can organic matrices preserve molecular biological information
   during atmospheric re-entry? » — détection ≠ viabilité, jamais assimilées.
+
+## 12. Arbitrage fin de Phase 3 (revue GPT3000, 2026-12-13) — VERROUILLÉ
+- Q1 : dry_b = branche cinétique de référence ; wet et dry_a = sensibilités extrapolées
+  (jamais « prédictions validées »). La pondération MC ne reflète PAS cette hiérarchie
+  → ensemble conditionnel dry_b séparé (fait : ext5, M1 q50 = 8,38 [7,15, 9,41] mm ;
+  M3 6,53 ; M3b 6,88).
+- Q2 : dépendance géométrique = DOUBLE résultat principal ; réserve 1-D (pas de
+  contournement 3-D) placée IMMÉDIATEMENT après le résultat, pas en note.
+- Q3 : e_AP = 0,5 nominal conventionnel (pas une mesure de blocage) ; 0,1/1,0 en SI.
+- Q4 : F_ads (littérature DNase) = hypothèse exploratoire, EXCLUE du nominal et des
+  conclusions quantitatives centrales ; le gain −2,11 mm = borne conditionnelle.
+  F_hyd (hygroscopie) = borne délétère exploratoire, même traitement.
+- Q5 : Monte-Carlo = « ensemble de scénarios pondéré illustratif » ; fréquence simulée
+  ≠ probabilité expérimentale ; présentation : (A) scénarios séparés, (B) enveloppe de
+  sensibilité (pas un intervalle de confiance), (C) agrégation pondérée en SI.
+- Q6 : T6 = « dans le modèle à géométrie fixe SANS ablation, la carbonisation augmente
+  la profondeur létale sur toute la gamme testée » ; PAS de conclusion universelle ;
+  détails Kissinger/balayages/bilan (clôture ~16 % non « satisfaisante », écart
+  documenté ≈ enthalpie volatils) en SI.
+- Q7 : 5 figures principales (1 framework/géométries ; 2 profils M1 vs M5b ; 3 cartes
+  S_DNA ; 4 dalle vs poche ; 5 modes G1/G2/G3) + tableau synthétique texte principal ;
+  SI-1..SI-10 ; valeurs S ≈ 1 rapportées NON arrondies avec T_plane (fait : M1
+  S_1kb = 0,99999882 à T_plane = 323,1 K, q=500, d_S=0).
+- Cross-check FiPy : « independent numerical cross-check with a documented residual
+  discrepancy » (0,245 %), PAS « validation conforme au critère 0,1 % ».
+- Message central (EN, pour Conclusions) : « Melanin-containing matrices are not
+  universally effective thermal shields. Their protective performance depends strongly
+  on geometry, thermal boundary conditions, and DNA incorporation mode. Although
+  mineral-rich matrices perform better in semi-infinite configurations, melanin-rich
+  pockets can provide substantial protection when embedded behind metallic shielding.
+  Potential chemical protection through adsorption remains hypothetical, while matrix
+  carbonization is detrimental in the present non-ablating model. »

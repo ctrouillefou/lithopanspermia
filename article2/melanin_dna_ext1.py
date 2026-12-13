@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from melanin_dna_1d import VERSION
 from melanin_dna_level1 import (R_GAS, SIGMA, T0, T_PEAK, SIGMA_T, T_END,
                                 KREF_W, TREF_W, EA_W, EA_D, LAM_65, T_ANCHOR,
-                                E_AP, F_PURINE, k_wet)
+                                E_AP, F_PURINE, k_wet, k_ssb as k_ssb_full)
 
 OUT = Path(__file__).parent / 'results'
 OUT.mkdir(exist_ok=True)
@@ -51,6 +51,7 @@ def solve_all(q, eps, k_eff, rho_cp, L=0.02, nx=100, dt=0.1):
     Ts = T0
     lam_w = np.zeros(nx); lam_wa = np.zeros(nx)
     lam_1 = np.zeros(nx); lam_2 = np.zeros(nx)
+    lam_ssb = np.zeros(nx)
     ab = np.zeros((3, nx))
     ab[0, 1:] = -Kr
     ab[1, :] = 1.0 + 2 * Kr
@@ -74,6 +75,7 @@ def solve_all(q, eps, k_eff, rho_cp, L=0.02, nx=100, dt=0.1):
         lam_wa += k_wet_alt(T) * dt
         lam_1 += k1_mix(T) * dt
         lam_2 += k2_mix(T) * dt
+        lam_ssb += k_ssb_full(T) * dt
         t += dt
     x = (np.arange(nx) + 0.5) * dx
 
@@ -92,7 +94,8 @@ def solve_all(q, eps, k_eff, rho_cp, L=0.02, nx=100, dt=0.1):
             'B_wet_alt': front(f0 * lam_wa),
             'C_dry_mix': front(f0 * lam_1 + lam_2),
             'D_adsorb': front(1e-2 * f0 * lam_w),
-            'E_hygro': front(10.0 * f0 * lam_w)}
+            'E_hygro': front(10.0 * f0 * lam_w),
+            'dry_b': front(lam_ssb)}
 
 print("=" * 78)
 print("EXTENSION 1 — composites M3/M3b au Monte-Carlo (bornes de Wiener)")

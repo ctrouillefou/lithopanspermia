@@ -167,3 +167,20 @@ acceptée avec cette note, pas de démonstration d'erreur d'implémentation.
 - Q6 : conclusion T6 (char non protecteur) assez robuste pour le texte principal
   malgré les défauts [B] des propriétés du char ?
 - Q7 : répartition texte principal / SI (quelles figures, quels résultats).
+
+## 11. Arbitrage GPT3000 (fin de Phase 3, 2026-12-13) — INTÉGRÉ
+- Verdict : passer à la rédaction avec les arbitrages Q1–Q7 (dry_b référence ;
+  dépendance géométrique = double résultat principal avec réserve 1-D immédiate ;
+  e_AP=0,5 nominal ; F_ads/F_hyd exploratoires hors nominal ; MC = ensemble
+  illustratif, agrégation en SI, vocabulaire « fréquence simulée » ; T6 conditionnel ;
+  5 figures principales + T2 synthétique ; SI-1..SI-10 ; FiPy = « cross-check avec
+  écart documenté », pas validation ; valeurs S≈1 non arrondies avec T_plane).
+- Trois points traités avant rédaction : (1) cohérence branche de référence ↔ MC :
+  FAIT — ensemble conditionnel dry_b (ext5 : M1 q50 = 8,38 [7,15, 9,41] mm ; M3 6,53 ;
+  M3b 6,88) ; (2) statut chimie : formulation « hypothèse conditionnelle » verrouillée ;
+  (3) interprétation poche : bénéfice = blindage + faible k + position ADN (pas une
+  propriété universelle de la mélanine) — verrouillé.
+- Valeurs non arrondies de la poche produites : M1 S_1kb = 0,99999882 (T_plane 323,1 K,
+  q=500, d_S=0) ; M3_ser 0,99999763 (332,4 K) ; M5b 0,91945177 (426,7 K).
+- Livrable suivant : plan détaillé section par section (cadrage/plan_article2_v1.md) —
+  rédaction uniquement après validation utilisateur.

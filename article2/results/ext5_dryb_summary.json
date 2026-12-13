@@ -1,0 +1,35 @@
+{
+  "campaign": "ext5_dryb",
+  "version": "melanin_dna_1d v1.0 (model_spec v2)",
+  "date": "2026-12-13 02:23:12",
+  "note": "single kinetic regime (dry_b reference branch); eps triangular, q log-uniform, k_norm uniform (Wiener); NO scenario weighting; simulated frequencies, not experimental probabilities",
+  "results": {
+    "M1": {
+      "name": "melanin",
+      "P_zero": 0.0,
+      "n_cens": 0,
+      "q50_mm": 8.379694968482017,
+      "q5_mm": 7.146080614886656,
+      "q95_mm": 9.40713571326204,
+      "mean_mm": 8.336124636467193
+    },
+    "M3": {
+      "name": "melanin+montmorillonite 50/50",
+      "P_zero": 0.0,
+      "n_cens": 0,
+      "q50_mm": 6.533933117092419,
+      "q5_mm": 4.702844634757726,
+      "q95_mm": 8.552378927971592,
+      "mean_mm": 6.5581244613436835
+    },
+    "M3b": {
+      "name": "melanin+CM2 50/50 (exploratoire)",
+      "P_zero": 0.0,
+      "n_cens": 0,
+      "q50_mm": 6.8757493314264,
+      "q5_mm": 4.933806321958522,
+      "q95_mm": 9.166936514773386,
+      "mean_mm": 6.939521652159495
+    }
+  }
+}

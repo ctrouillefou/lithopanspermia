@@ -1,7 +1,7 @@
 {
   "campaign": "extension1",
   "version": "melanin_dna_1d v1.0 (model_spec v2)",
-  "date": "2026-12-13 01:24:00",
+  "date": "2026-12-13 02:22:08",
   "note": "k_eff ~ U[Wiener series, parallel] (non-informative microstructure, declared); rho_cp additive; one thermal pass computes all 5 kinetic scenarios; scenario analysis, not experimental probabilities",
   "results": {
     "M3": {
