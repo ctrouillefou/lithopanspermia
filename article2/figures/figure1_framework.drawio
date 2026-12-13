@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Figure 1 — MELANIN-DNA framework" id="melanin_dna_fig1">
+    <mxGraphModel dx="850" dy="900" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ============ BAND 1 : INPUTS ============ -->
+        <mxCell id="surv" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#2D7600;strokeWidth=1;arcSize=18;fontSize=12;fontColor=#ffffff;fillColor=#60a917;" value="&lt;b&gt;Re-entry thermal scenario (Article 1 conventions)&lt;/b&gt;&lt;br&gt;Gaussian q&lt;sub&gt;inc&lt;/sub&gt;: 100–500 kW m&lt;sup&gt;−2&lt;/sup&gt;, 45 s / 15 s, 0–90 s&lt;br&gt;gray Robin BC, ε = 0.8&lt;br&gt;&lt;i&gt;ablation not modelled (conservative)&lt;/i&gt;">
+          <mxGeometry x="255" y="40" width="330" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="bio" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#A50040;strokeWidth=1;arcSize=18;fontSize=12;fontColor=#ffffff;fillColor=#d80073;" value="&lt;b&gt;Matrix &amp; DNA payload&lt;/b&gt;&lt;br&gt;Melanin-like matrices M0–M5b (Table 1)&lt;br&gt;DNA amplicons: 100 bp / 1 kb&lt;br&gt;incorporation G1 rear · G2 dispersed · G3 adsorbed">
+          <mxGeometry x="255" y="155" width="330" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ============ BAND 2 : FATE MODEL ============ -->
+        <mxCell id="fate" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;verticalAlign=top;spacingTop=8;" value="&lt;b&gt;Fate model S&lt;sub&gt;amp&lt;/sub&gt;(T(x,t), matrix)&lt;/b&gt;">
+          <mxGeometry x="220" y="280" width="400" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="therm" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#8A94A6;strokeWidth=1;arcSize=10;fontSize=11;fontColor=#1B1F24;fillColor=#FFFFFF;align=left;spacing=8;" value="&lt;b&gt;Thermal — two levels, cross-verified&lt;/b&gt;&lt;br&gt;Level 1: analytical semi-infinite (reference bound)&lt;br&gt;Level 2: implicit 1-D conduction, gray Robin BC:&lt;br&gt;−k ∂T/∂x = ε·q&lt;sub&gt;inc&lt;/sub&gt; − εσ(T&lt;sub&gt;s&lt;/sub&gt;&lt;sup&gt;4&lt;/sup&gt; − T&lt;sub&gt;amb&lt;/sub&gt;&lt;sup&gt;4&lt;/sup&gt;)&lt;br&gt;&lt;i&gt;energy-balanced; independent FiPy cross-check&lt;/i&gt;">
+          <mxGeometry x="235" y="330" width="370" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="kin" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#8A94A6;strokeWidth=1;arcSize=10;fontSize=11;fontColor=#1B1F24;fillColor=#FFFFFF;align=left;spacing=8;" value="&lt;b&gt;DNA degradation kinetics&lt;/b&gt;&lt;br&gt;&lt;b&gt;dry_b REFERENCE&lt;/b&gt; (SSB; Marrone &amp; Ballantyne anchor;&lt;br&gt;Vilenchik domain 97–180 °C)&lt;br&gt;wet, dry_a = extrapolated sensitivities&lt;br&gt;λ&lt;sub&gt;damage&lt;/sub&gt; = e&lt;sub&gt;AP&lt;/sub&gt;·f&lt;sub&gt;purine&lt;/sub&gt;·∫k&lt;sub&gt;depur&lt;/sub&gt; + ∫k&lt;sub&gt;SSB&lt;/sub&gt; ; S&lt;sub&gt;amp&lt;/sub&gt; = exp(−L&lt;sub&gt;amp&lt;/sub&gt;·λ&lt;sub&gt;damage&lt;/sub&gt;)&lt;br&gt;e&lt;sub&gt;AP&lt;/sub&gt; = 0.5 ; T&lt;sub&gt;m&lt;/sub&gt; excluded (reversible)">
+          <mxGeometry x="235" y="435" width="370" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="frag" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#8A94A6;strokeWidth=1;arcSize=10;fontSize=11;fontColor=#1B1F24;fillColor=#FFFFFF;align=left;spacing=8;" value="&lt;b&gt;Geometries &amp; incorporation&lt;/b&gt;&lt;br&gt;Semi-infinite slab → d&lt;sub&gt;50&lt;/sub&gt; fronts&lt;br&gt;Thin cavity behind steel (d&lt;sub&gt;S&lt;/sub&gt; = 0–20 mm) → S at rear plane&lt;br&gt;G1 / G2 / G3 ; &lt;i&gt;1-D full-width — 3-D bypass not represented&lt;/i&gt;">
+          <mxGeometry x="235" y="540" width="370" height="62" as="geometry" />
+        </mxCell>
+
+        <!-- ============ SIDE INPUTS (dashed) ============ -->
+        <mxCell id="exp" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#D6B656;strokeWidth=1;arcSize=18;fontSize=11;fontColor=#1B1F24;fillColor=#FFF2CC;align=left;spacing=8;" value="&lt;b&gt;Documented kinetic anchors&lt;/b&gt;&lt;br&gt;• Lindahl &amp; Nyberg 1972 (wet depurination)&lt;br&gt;• Marrone &amp; Ballantyne 2010 (dry SSB)&lt;br&gt;• Greer &amp; Zamenhof 1962 (dry in vacuo)&lt;br&gt;• Vilenchik 1989 (97–180 °C)&lt;br&gt;• TGA: El-Naggar 2026 · Rudrappa 2022 · Krishnan 2026">
+          <mxGeometry x="15" y="355" width="170" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="unc" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#B85450;strokeWidth=1;arcSize=18;fontSize=11;fontColor=#1B1F24;fillColor=#F8CECC;align=left;spacing=8;" value="&lt;b&gt;Conditional hypotheses &amp; Monte-Carlo&lt;/b&gt;&lt;br&gt;F&lt;sub&gt;ads&lt;/sub&gt; [C] (DNase literature)&lt;br&gt;F&lt;sub&gt;hyd&lt;/sub&gt; [C] (hygroscopicity)&lt;br&gt;char properties [B]&lt;br&gt;&lt;b&gt;dry_b-conditional ensemble (primary)&lt;/b&gt;&lt;br&gt;scenario weights declared (SI-8)">
+          <mxGeometry x="655" y="375" width="180" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- ============ BAND 3 : OUTPUTS ============ -->
+        <mxCell id="down" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#6D1F00;strokeWidth=1;arcSize=18;fontSize=12;fontColor=#ffffff;fillColor=#a0522d;" value="&lt;b&gt;(↓) Molecular integrity — quantified&lt;/b&gt;&lt;br&gt;S&lt;sub&gt;100bp&lt;/sub&gt;, S&lt;sub&gt;1kb&lt;/sub&gt;, d&lt;sub&gt;50&lt;/sub&gt; fronts, levels (i)–(ii)&lt;br&gt;dry_b fronts at 147–165 °C (documented)&lt;br&gt;wet / dry_a flagged extrapolated&lt;br&gt;carbonization conditional (non-ablating model)">
+          <mxGeometry x="30" y="645" width="380" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="up" parent="1" vertex="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#001DBC;strokeWidth=1;arcSize=18;fontSize=12;fontColor=#ffffff;fillColor=#0050ef;" value="&lt;b&gt;(↑) Astrobiological implications&lt;/b&gt;&lt;br&gt;entry segment of lithopanspermia&lt;br&gt;pocket benefit = shielding + low k + DNA placement&lt;br&gt;(not a universal melanin property)&lt;br&gt;detection ≠ viability — levels (iii)–(iv) qualitative">
+          <mxGeometry x="440" y="645" width="380" height="95" as="geometry" />
+        </mxCell>
+
+        <!-- ============ LEGEND ============ -->
+        <mxCell id="legend" parent="1" vertex="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=10;fontColor=#5A626E;" value="&lt;b&gt;Legend:&lt;/b&gt; solid arrow = model data flow · dashed arrow = documented anchors / conditional hypotheses">
+          <mxGeometry x="140" y="765" width="570" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ============ EDGES ============ -->
+        <mxCell id="e0" parent="1" edge="1" source="surv" target="bio" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" parent="1" edge="1" source="bio" target="fate" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" parent="1" edge="1" source="exp" target="fate" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;dashed=1;fontSize=11;fontColor=#5A626E;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" parent="1" edge="1" source="unc" target="fate" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;dashed=1;fontSize=11;fontColor=#5A626E;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" parent="1" edge="1" source="fate" target="down" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;edgeStyle=orthogonalEdgeStyle;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" parent="1" edge="1" source="fate" target="up" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;edgeStyle=orthogonalEdgeStyle;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
