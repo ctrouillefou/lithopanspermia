@@ -1,0 +1,25 @@
+{
+  "creators": [
+    {
+      "name": "Trouillefou, Christophe M.",
+      "affiliation": "Lycée Français Blaise Pascal, Lubumbashi, Democratic Republic of the Congo",
+      "orcid": ""
+    }
+  ],
+  "title": "MELANIN-DNA: geometry- and incorporation-dependent preservation of DNA by melanin-like organic-mineral matrices during atmospheric re-entry",
+  "description": "Scripts and data reproducing the coupled heat-transfer and molecular-degradation framework of the article \"Geometry- and incorporation-dependent preservation of DNA by melanin-like organic-mineral matrices during atmospheric re-entry\" (Article 2, MELANIN-DNA). Contains: melanin_dna_level1.py (analytical semi-infinite reference), melanin_dna_1d.py and melanin_dna_1d_fipy.py (implicit 1-D solvers, cross-checked), melanin_dna_char.py (coupled matrix pyrolysis), campaign scripts (phase3a, phase3b, ext1, ext2, ext4, ext5), figure scripts, model specification and all result tables (CSV/JSON). Reuses, by citation, the locked thermal conventions of the companion REENTRY-BIO study (Article 1).",
+  "keywords": [
+    "atmospheric re-entry",
+    "DNA degradation",
+    "depurination",
+    "melanin",
+    "insoluble organic matter",
+    "lithopanspermia",
+    "molecular biosignatures"
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "upload_type": "software",
+  "language": "eng",
+  "version": "1.0.0"
+}
