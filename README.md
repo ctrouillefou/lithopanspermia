@@ -40,7 +40,6 @@ Commits : agent DS3000 ; push : auteur.
 MIT — voir `LICENSE` (Copyright © 2026 Christophe Marcel Trouillefou).
 
 ## Citation
-Dépôt associé à l'Article 2 (MELANIN-DNA). Version archivée et citable : **Zenodo**
-(métadonnées `.zenodo.json` ; DOI permanent attribué au premier dépôt — à compléter
-après publication du dépôt public). Citer : Trouillefou, C.M., "lithopanspermia:
-MELANIN-DNA scripts and data", Zenodo, doi:10.5281/zenodo.XXXXX.
+Dépôt associé à l'Article 2 (MELANIN-DNA). Version archivée et citable : **Zenodo**,
+doi:10.5281/zenodo.25372530. Citer : Trouillefou, C.M., "lithopanspermia:
+MELANIN-DNA scripts and data", Zenodo, doi:10.5281/zenodo.25372530.
